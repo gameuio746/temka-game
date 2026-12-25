@@ -2,408 +2,458 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>КОШАЧЬЯ СЕМЕЙКА — официальный фан-сайт 3D-игры</title>
-  <meta name="description" content="Фан-сайт 3D-игры «Кошачья семейка»: части игры, персонажи и новости.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme {
-      --font-sans: "Nunito", system-ui, sans-serif;
-      --font-display: "Rubik", system-ui, sans-serif;
-      --color-night: #060b1f;
-      --color-neon: #38d9ff;
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>КОШАЧЬЯ СЕМЕЙКА — официальный портал игровой вселенной</title>
+  <meta name="description" content="Официальный портал вселенной «Кошачья Семейка»: шесть частей игры и все герои.">
+  <meta name="theme-color" content="#06122e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Кошачья Семейка">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="touchIcon" href="">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse at 20% 0%, #0b4a7a 0%, transparent 55%),
+                  radial-gradient(ellipse at 90% 45%, #1e2a6e 0%, transparent 45%),
+                  radial-gradient(ellipse at 10% 90%, #07527f 0%, transparent 45%), #050d24;
     }
-    @layer base {
-      html { scroll-behavior: smooth; }
-      section[id] { scroll-margin-top: 6rem; }
-      body {
-        background:
-          radial-gradient(ellipse at 15% 0%, #16306e 0%, transparent 50%),
-          radial-gradient(ellipse at 90% 35%, #1b1f63 0%, transparent 45%),
-          radial-gradient(ellipse at 20% 85%, #0b3a63 0%, transparent 45%),
-          #060b1f;
-      }
-      button { cursor: pointer; }
-      :focus-visible { outline: 2px solid #38d9ff; outline-offset: 3px; }
+    section[id] { scroll-margin-top: 9.5rem; }
+    @media (min-width: 768px) { section[id] { scroll-margin-top: 7.5rem; } }
+    :focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+    .glass {
+      background: linear-gradient(135deg, rgba(186,230,253,.12), rgba(186,230,253,.04));
+      border: 1px solid rgba(186,230,253,.18);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
     }
-    @layer components {
-      .glass {
-        background: linear-gradient(135deg, rgb(255 255 255 / .09), rgb(255 255 255 / .03));
-        border: 1px solid rgb(255 255 255 / .12);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 10px 40px rgb(0 0 0 / .35);
-      }
-      .glow-card { transition: transform .35s, box-shadow .35s, border-color .35s; }
-      .glow-card:hover {
-        transform: translateY(-8px);
-        border-color: rgb(56 217 255 / .6);
-        box-shadow: 0 0 35px rgb(56 217 255 / .3), 0 20px 45px rgb(0 0 0 / .45);
-      }
-      .btn-neon {
-        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-        border-radius: 999px; font-weight: 800; color: #04122b;
-        background: linear-gradient(90deg, #38d9ff, #7cebff);
-        box-shadow: 0 0 18px rgb(56 217 255 / .5);
-        transition: transform .25s, box-shadow .25s;
-      }
-      .btn-neon:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 0 34px rgb(56 217 255 / .85); }
-      .btn-neon:active { transform: scale(.97); }
-      .nav-link { border-radius: 999px; font-weight: 700; color: #cbd5e1; transition: color .25s, background .25s, box-shadow .25s; }
-      .nav-link:hover, .nav-link.active {
-        color: #7cebff; background: rgb(56 217 255 / .12);
-        box-shadow: inset 0 0 0 1px rgb(56 217 255 / .4), 0 0 16px rgb(56 217 255 / .25);
-      }
-      .tab { border: 1px solid rgb(255 255 255 / .12); background: rgb(255 255 255 / .05); transition: all .25s; }
-      .tab:hover { border-color: rgb(56 217 255 / .6); transform: translateY(-2px); }
-      .tab[aria-selected="true"] { border-color: #38d9ff; background: rgb(56 217 255 / .18); box-shadow: 0 0 20px rgb(56 217 255 / .45); color: #fff; }
-      .neon-title {
-        background: linear-gradient(100deg, #fff 10%, #7cebff 45%, #38d9ff 65%, #9aa8ff);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-        filter: drop-shadow(0 0 22px rgb(56 217 255 / .45));
-      }
-    }
+    .lift { transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .lift:hover { transform: translateY(-7px); border-color: rgba(56,189,248,.75); box-shadow: 0 0 34px rgba(56,189,248,.32); }
+    .btn-ice { background: linear-gradient(90deg, #38bdf8, #bae6fd); color: #04152e; box-shadow: 0 0 18px rgba(56,189,248,.5); transition: transform .25s, box-shadow .25s; }
+    .btn-ice:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 32px rgba(56,189,248,.85); }
+    .nav-link { transition: background .25s, color .25s; white-space: nowrap; }
+    .nav-link:hover, .nav-link.active { background: rgba(56,189,248,.2); color: #e0f2fe; }
+    .chip { border: 1px solid rgba(186,230,253,.2); transition: all .25s; }
+    .chip:hover { border-color: #38bdf8; }
+    .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: #0284c7; border-color: #7dd3fc; color: #fff; box-shadow: 0 0 18px rgba(56,189,248,.55); }
+    .title-ice { background: linear-gradient(100deg, #fff, #bae6fd 40%, #38bdf8 75%, #a5b4fc); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 20px rgba(56,189,248,.45)); }
+    .bulb { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: currentColor; box-shadow: 0 0 9px 3px currentColor; animation: blink 1.8s ease-in-out infinite; }
+    .bulb::before { content: ""; position: absolute; top: -3px; left: 2px; width: 5px; height: 4px; background: #475569; }
+    @keyframes blink { 50% { opacity: .3; box-shadow: 0 0 3px 0 currentColor; } }
     .float { animation: float 6s ease-in-out infinite; }
-    .fade-in { animation: fadeIn .45s ease both; }
-    .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s, translate .7s, transform .35s, box-shadow .35s, border-color .35s; }
-    .reveal.show { opacity: 1; translate: 0 0; }
-    .star { position: absolute; border-radius: 50%; background: #dff8ff; animation: twinkle 3s ease-in-out infinite; }
-    @keyframes float { 50% { transform: translateY(-14px); } }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } }
-    @keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+    .pop { animation: pop .4s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .plus { transform: rotate(45deg); }
+    dialog::backdrop { background: rgba(2,8,23,.75); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; translate: 0 0; }
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-200 font-sans antialiased overflow-x-hidden">
+<body class="min-h-screen text-sky-50 antialiased overflow-x-hidden">
 
-  <div id="stars" class="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
+  <canvas id="snow" class="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true"></canvas>
 
-  <!-- ШАПКА -->
-  <header class="fixed top-0 inset-x-0 z-40 px-3 pt-3">
-    <div class="glass max-w-6xl mx-auto rounded-3xl px-4 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <a href="#home" class="flex items-center gap-3 group">
-          <span class="grid place-items-center size-11 rounded-2xl bg-neon/15 border border-neon/50 shadow-[0_0_18px_rgb(56_217_255/.45)] transition group-hover:rotate-12 group-hover:scale-110">
-            <svg viewBox="0 0 64 64" class="size-7 fill-neon" aria-hidden="true">
-              <ellipse cx="12" cy="28" rx="7" ry="9"/><ellipse cx="24" cy="14" rx="7" ry="10"/>
-              <ellipse cx="40" cy="14" rx="7" ry="10"/><ellipse cx="52" cy="28" rx="7" ry="9"/>
-              <path d="M32 30c-10 0-19 13-17 21 2 7 10 4 17 4s15 3 17-4c2-8-7-21-17-21z"/>
-            </svg>
-          </span>
-          <span class="font-display font-black text-sm sm:text-lg leading-tight tracking-wide text-white">КОШАЧЬЯ<br class="sm:hidden"> <span class="text-neon">СЕМЕЙКА</span></span>
-        </a>
-
-        <nav class="hidden md:flex gap-1" aria-label="Основное меню">
-          <a href="#home" class="nav-link px-4 py-2">Главная</a>
-          <a href="#parts" class="nav-link px-4 py-2">Части игры</a>
-          <a href="#characters" class="nav-link px-4 py-2">Персонажи</a>
-          <a href="#news" class="nav-link px-4 py-2">Новости</a>
-        </nav>
-
-        <button id="menuBtn" class="md:hidden grid place-items-center size-11 rounded-2xl border border-white/15 text-2xl" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">☰</button>
-      </div>
-
-      <nav id="mobileMenu" class="hidden md:hidden pt-3 flex-col gap-1" aria-label="Мобильное меню">
-        <a href="#home" class="nav-link px-4 py-3">Главная</a>
-        <a href="#parts" class="nav-link px-4 py-3">Части игры</a>
-        <a href="#characters" class="nav-link px-4 py-3">Персонажи</a>
-        <a href="#news" class="nav-link px-4 py-3">Новости</a>
+  <!-- ШАПКА С ГИРЛЯНДОЙ -->
+  <header class="fixed inset-x-0 top-0 z-40 bg-[#06122e]/80 backdrop-blur-xl border-b border-sky-300/20">
+    <div class="max-w-6xl mx-auto px-3 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <a href="#home" class="flex items-center justify-center gap-2 font-black text-lg tracking-wide">
+        <span class="grid place-items-center w-10 h-10 rounded-2xl bg-sky-400/20 border border-sky-300/50 shadow-[0_0_18px_rgba(56,189,248,.5)]">🐾</span>
+        КОШАЧЬЯ <span class="text-sky-400">СЕМЕЙКА</span>
+      </a>
+      <nav class="flex gap-1 overflow-x-auto text-sm font-bold text-sky-200" aria-label="Основное меню">
+        <a href="#home" class="nav-link rounded-full px-3 py-2 ml-auto md:ml-0">Главная</a>
+        <a href="#parts" class="nav-link rounded-full px-3 py-2">Все части</a>
+        <a href="#characters" class="nav-link rounded-full px-3 py-2">Персонажи</a>
+        <a href="#about" class="nav-link rounded-full px-3 py-2">Об игре</a>
+        <a href="#faq" class="nav-link rounded-full px-3 py-2 mr-auto md:mr-0">FAQ</a>
       </nav>
+    </div>
+    <div class="relative" aria-hidden="true">
+      <div id="garland" class="absolute inset-x-0 -top-1 flex justify-around pointer-events-none"></div>
     </div>
   </header>
 
   <main class="max-w-6xl mx-auto px-4">
 
-    <!-- ГЛАВНЫЙ БАННЕР -->
-    <section id="home" class="pt-28 md:pt-36">
-      <div class="glass rounded-[2.5rem] p-6 sm:p-10 lg:p-14 grid lg:grid-cols-[1.15fr_.85fr] gap-8 items-center overflow-hidden">
-        <div class="fade-in text-center lg:text-left">
-          <p class="inline-block rounded-full border border-neon/40 bg-neon/10 px-4 py-1 text-sm font-bold text-neon">✨ Официальный фан-сайт 3D-игры</p>
-          <h1 class="neon-title mt-5 font-display font-black text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">КОШАЧЬЯ<br>СЕМЕЙКА</h1>
-          <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0">
-            Добро пожаловать в дом, где никогда не бывает тихо! Здесь живёт большая и шумная кошачья семья:
-            непоседы, мечтатели, хулиганы и один очень серьёзный Отец-мафиози. Исследуй 3D-мир,
-            выполняй задания, раскрывай семейные тайны и проживай с котами все времена года.
-          </p>
+    <!-- ГЛАВНАЯ -->
+    <section id="home" class="pt-40 md:pt-32">
+      <div class="glass rounded-[2.5rem] p-6 sm:p-10 lg:p-14 grid lg:grid-cols-[1.2fr_.8fr] gap-8 items-center">
+        <div class="text-center lg:text-left pop">
+          <p class="inline-block rounded-full bg-sky-400/15 border border-sky-300/40 px-4 py-1 text-sm font-bold text-sky-200">❄️ Официальный портал игровой вселенной</p>
+          <h1 class="title-ice mt-5 text-4xl sm:text-6xl lg:text-7xl font-black leading-tight">КОШАЧЬЯ<br>СЕМЕЙКА</h1>
+          <p class="mt-5 text-base sm:text-lg text-sky-100/80 max-w-xl mx-auto lg:mx-0">Белый дом бабушки, заснеженный двор и Гигантская Берёза. Здесь коты защищают свою семью, ссорятся с соседской бандой, дружат с суровым псом и раскрывают тайны, которые приведут их сквозь само время.</p>
           <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <button class="btn-neon px-8 py-4 text-lg" data-play="1">▶ Запустить игру</button>
-            <a href="#characters" class="glass rounded-full px-8 py-4 font-bold text-center transition hover:text-neon hover:border-neon/60 hover:-translate-y-0.5">Знакомиться с семьёй</a>
+            <a href="part2.html" class="btn-ice rounded-full px-7 py-4 font-extrabold text-center">🎄 Новогодняя суета</a>
+            <a href="#parts" class="glass rounded-full px-7 py-4 font-bold text-center hover:border-sky-300 transition">Все 6 частей</a>
           </div>
-          <dl class="mt-9 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 text-center">
-            <div class="rounded-2xl bg-white/5 p-3"><dt class="text-xs text-slate-400">Частей</dt><dd class="font-display font-black text-2xl text-neon">6</dd></div>
-            <div class="rounded-2xl bg-white/5 p-3"><dt class="text-xs text-slate-400">Героев</dt><dd class="font-display font-black text-2xl text-neon">8</dd></div>
-            <div class="rounded-2xl bg-white/5 p-3"><dt class="text-xs text-slate-400">Графика</dt><dd class="font-display font-black text-2xl text-neon">3D</dd></div>
-          </dl>
         </div>
-        <div class="relative max-w-sm w-full mx-auto">
-          <div class="absolute inset-6 rounded-full bg-neon/25 blur-3xl" aria-hidden="true"></div>
+        <div class="relative w-full max-w-xs mx-auto">
+          <div class="absolute inset-6 rounded-full bg-sky-400/30 blur-3xl"></div>
           <div id="heroArt" class="relative float"></div>
         </div>
       </div>
     </section>
 
-    <!-- ЧАСТИ ИГРЫ -->
-    <section id="parts" class="pt-24">
-      <header class="text-center mb-10">
-        <h2 class="font-display font-black text-3xl sm:text-5xl text-white">Части <span class="text-neon">игры</span></h2>
-        <p class="mt-3 text-slate-400">Выбери историю и отправляйся в приключение</p>
-      </header>
-      <div id="partsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <!-- ВСЕ ЧАСТИ -->
+    <section id="parts" class="pt-20">
+      <h2 class="text-center text-3xl sm:text-5xl font-black">Все <span class="text-sky-400">6 частей</span></h2>
+      <p class="text-center text-sky-200/70 mt-3 mb-10">Шесть сезонов одной большой истории</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="glass lift rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-36 grid place-items-center text-6xl bg-gradient-to-br from-sky-400 to-emerald-500">🌳</div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold"><span class="text-sky-300">ЧАСТЬ 1 · Лето</span><span class="rounded-full bg-emerald-400/20 text-emerald-200 px-3 py-1">● Доступна!</span></div>
+            <h3 class="mt-2 text-xl font-extrabold">«Хроники Тёмки»</h3>
+            <p class="mt-3 mb-5 text-sm text-sky-100/80 grow">Тёмка берёт на себя защиту двора, спасает Ириску и Бармалея от веника бабушки, открывает Магазин приколюх после 5-й миссии, покоряет Гигантскую Берёзу, даёт отпор соседской банде котов (Шраму, Клыку, Бочке) и побеждает лесную лису вместе с псом Байкалом.</p>
+            <a href="part1.html" class="btn-ice block rounded-full py-3 text-center font-extrabold">▶ Играть сейчас</a>
+          </div>
+        </article>
+
+        <article class="glass lift rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-36 grid place-items-center text-6xl bg-gradient-to-br from-blue-900 to-sky-400">🎄</div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold"><span class="text-sky-300">ЧАСТЬ 2 · Зима, 25–31 декабря</span><span class="rounded-full bg-emerald-400/20 text-emerald-200 px-3 py-1">● Доступна!</span></div>
+            <h3 class="mt-2 text-xl font-extrabold">«Новогодняя суета»</h3>
+            <p class="mt-3 mb-5 text-sm text-sky-100/80 grow">Участок в сугробах, а котам запрещено лезть в «хату» из-за любви Тёмки копать цветы. Впереди борьба с Крысиным Королём в подвале, тайны ретро-чердака СССР, приезд родственников (Дениса, Алины, Полины, Вероники, Валеры, Иры, Виолетты и Саши) и таксы Тоси из Минска, бой курантов и встреча с Отцом-мафиози у Гигантской Берёзы.</p>
+            <a href="part2.html" class="btn-ice block rounded-full py-3 text-center font-extrabold">▶ Играть сейчас</a>
+          </div>
+        </article>
+
+        <article class="glass lift rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-36 grid place-items-center text-6xl bg-gradient-to-br from-slate-900 to-indigo-600">🕶️</div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold"><span class="text-sky-300">ЧАСТЬ 3 · Поздняя зима</span><span class="rounded-full bg-amber-400/20 text-amber-200 px-3 py-1">🛠 В разработке</span></div>
+            <h3 class="mt-2 text-xl font-extrabold">«Тень Босса: Война кланов»</h3>
+            <p class="mt-3 mb-5 text-sm text-sky-100/80 grow">Прямой сиквел встречи с Отцом-мафиози: выход на улицы посёлка, война кошачьих кланов и союз с бывшими врагами ради защиты родного двора.</p>
+            <button type="button" disabled class="w-full rounded-full py-3 font-bold bg-white/10 text-sky-200/50 cursor-not-allowed">🔒 Скоро</button>
+          </div>
+        </article>
+
+        <article class="glass lift rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-36 grid place-items-center text-6xl bg-gradient-to-br from-teal-400 to-pink-300">🌷</div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold"><span class="text-sky-300">ЧАСТЬ 4 · Весна</span><span class="rounded-full bg-amber-400/20 text-amber-200 px-3 py-1">🛠 В разработке</span></div>
+            <h3 class="mt-2 text-xl font-extrabold">«Весенний переполох»</h3>
+            <p class="mt-3 mb-5 text-sm text-sky-100/80 grow">Снег тает, Мишка и Бантик вырастают в ловких подростков, а семья отправляется в большое путешествие через весенний лес и реку обратно к белому дому.</p>
+            <button type="button" disabled class="w-full rounded-full py-3 font-bold bg-white/10 text-sky-200/50 cursor-not-allowed">🔒 Скоро</button>
+          </div>
+        </article>
+
+        <article class="glass lift rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-36 grid place-items-center text-6xl bg-gradient-to-br from-violet-800 to-cyan-500">⏳</div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold"><span class="text-sky-300">ЧАСТЬ 5 · Мультивселенная</span><span class="rounded-full bg-amber-400/20 text-amber-200 px-3 py-1">🛠 В разработке</span></div>
+            <h3 class="mt-2 text-xl font-extrabold">«Хроники Времени»</h3>
+            <p class="mt-3 text-sm text-sky-100/80">Гениальный Кот-Учёный собирает Кошачью Машину Времени, и вся банда (Тёмка, Ириска, Бармалей, Мишка, Бантик, пёс Байкал и Отец) прыгает по 7 эпохам на месте бабушкиного дома, собирая 7 Хроно-Кристаллов.</p>
+            <ol class="mt-3 mb-5 text-xs text-sky-100/80 space-y-1 grow">
+              <li>💎 1950 — конный двор</li>
+              <li>💎 1812 — война с Наполеоном</li>
+              <li>💎 1512 — рыцарская застава</li>
+              <li>💎 1367 — древняя пуща</li>
+              <li>💎 545 — кривичи</li>
+              <li>💎 10 г. до н.э. — мамонты</li>
+              <li>💎 Эра динозавров</li>
+            </ol>
+            <button type="button" disabled class="w-full rounded-full py-3 font-bold bg-white/10 text-sky-200/50 cursor-not-allowed">🔒 Скоро</button>
+          </div>
+        </article>
+
+        <article class="glass lift rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-36 grid place-items-center text-6xl bg-gradient-to-br from-fuchsia-700 to-sky-500">🤖</div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold"><span class="text-sky-300">ЧАСТЬ 6 · 2150 год</span><span class="rounded-full bg-amber-400/20 text-amber-200 px-3 py-1">🛠 В разработке</span></div>
+            <h3 class="mt-2 text-xl font-extrabold">«Кибер-Будущее 2150»</h3>
+            <p class="mt-3 mb-5 text-sm text-sky-100/80 grow">Финальное путешествие с Котом-Учёным в футуристический мир будущего с летающими машинами и робо-котами.</p>
+            <button type="button" disabled class="w-full rounded-full py-3 font-bold bg-white/10 text-sky-200/50 cursor-not-allowed">🔒 Скоро</button>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- ПЕРСОНАЖИ -->
-    <section id="characters" class="pt-24">
-      <header class="text-center mb-10">
-        <h2 class="font-display font-black text-3xl sm:text-5xl text-white">Наши <span class="text-neon">персонажи</span></h2>
-        <p class="mt-3 text-slate-400">Нажми на имя, чтобы познакомиться поближе</p>
-      </header>
-      <div id="tabs" role="tablist" aria-label="Персонажи" class="flex flex-wrap justify-center gap-2 sm:gap-3"></div>
-      <div id="charPanel" role="tabpanel" tabindex="0" class="glass rounded-[2rem] mt-6 p-5 sm:p-8"></div>
+    <section id="characters" class="pt-20">
+      <h2 class="text-center text-3xl sm:text-5xl font-black">Персонажи <span class="text-sky-400">вселенной</span></h2>
+      <p class="text-center text-sky-200/70 mt-3 mb-8">Коты, собаки и люди белого дома и его окрестностей</p>
+      <div id="filters" class="flex flex-wrap justify-center gap-2 mb-8" role="group" aria-label="Фильтр персонажей">
+        <button type="button" class="chip rounded-full px-5 py-2 font-bold" data-filter="all" aria-pressed="true">✨ Все</button>
+        <button type="button" class="chip rounded-full px-5 py-2 font-bold" data-filter="cat" aria-pressed="false">🐱 Коты</button>
+        <button type="button" class="chip rounded-full px-5 py-2 font-bold" data-filter="dog" aria-pressed="false">🐶 Собаки</button>
+        <button type="button" class="chip rounded-full px-5 py-2 font-bold" data-filter="human" aria-pressed="false">👨‍👩‍👧‍👦 Люди</button>
+      </div>
+      <div id="heroes" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- НОВОСТИ -->
-    <section id="news" class="pt-24">
-      <header class="text-center mb-10">
-        <h2 class="font-display font-black text-3xl sm:text-5xl text-white">Свежие <span class="text-neon">новости</span></h2>
-        <p class="mt-3 text-slate-400">Что происходит в кошачьем доме</p>
-      </header>
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="glass glow-card reveal rounded-3xl p-6">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-neon">Обновление</span>
-          <h3 class="mt-2 font-display font-extrabold text-xl text-white">❄️ Зима приходит в дом</h3>
-          <p class="mt-3 text-slate-300">Во второй части семья готовится к празднику: ёлка, подарки и очень подозрительно пустая миска с угощениями.</p>
-        </article>
-        <article class="glass glow-card reveal rounded-3xl p-6">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-neon">Персонажи</span>
-          <h3 class="mt-2 font-display font-extrabold text-xl text-white">🕶️ Досье на Отца</h3>
-          <p class="mt-3 text-slate-300">Откуда у главы семейства шляпа и почему при нём никто не трогает сметану? Загляни в раздел персонажей.</p>
-        </article>
-        <article class="glass glow-card reveal rounded-3xl p-6">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-neon">Сообщество</span>
-          <h3 class="mt-2 font-display font-extrabold text-xl text-white">🐾 Выбери любимца</h3>
-          <p class="mt-3 text-slate-300">Кто тебе ближе: тихий Бантик, боевой Бармалей или заботливая Тося? Расскажи друзьям!</p>
-        </article>
+    <!-- ОБ ИГРЕ -->
+    <section id="about" class="pt-20">
+      <div class="glass rounded-[2rem] p-6 sm:p-10">
+        <h2 class="text-3xl sm:text-5xl font-black text-center">Об <span class="text-sky-400">игре</span></h2>
+        <p class="mt-5 max-w-3xl mx-auto text-center text-sky-100/80">«Кошачья Семейка» — это 3D-приключение о чёрном пушистом коте Тёмке и его большой семье. Всё начинается с защиты родного двора летом, продолжается новогодними хлопотами, а дальше героев ждут война кланов, весенний поход, прыжки во времени и город будущего.</p>
+        <div class="mt-8 grid sm:grid-cols-3 gap-4 text-center">
+          <div class="lift rounded-3xl bg-sky-400/10 border border-sky-300/20 p-5"><div class="text-4xl">🏡</div><h3 class="mt-2 font-extrabold">Родной двор</h3><p class="mt-1 text-sm text-sky-100/70">Белый дом, подвал, чердак и Гигантская Берёза.</p></div>
+          <div class="lift rounded-3xl bg-sky-400/10 border border-sky-300/20 p-5"><div class="text-4xl">⚔️</div><h3 class="mt-2 font-extrabold">Испытания</h3><p class="mt-1 text-sm text-sky-100/70">Соседская банда, лесная лиса и Крысиный Король.</p></div>
+          <div class="lift rounded-3xl bg-sky-400/10 border border-sky-300/20 p-5"><div class="text-4xl">❤️</div><h3 class="mt-2 font-extrabold">Семья</h3><p class="mt-1 text-sm text-sky-100/70">Коты, верные собаки и люди, которые рядом.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="pt-20">
+      <h2 class="text-center text-3xl sm:text-5xl font-black mb-8">Частые <span class="text-sky-400">вопросы</span></h2>
+      <div class="max-w-3xl mx-auto space-y-3">
+        <details class="glass rounded-2xl"><summary class="flex justify-between gap-4 p-5 font-bold">Какие части уже доступны?<span class="plus text-sky-300 text-xl transition">+</span></summary><p class="px-5 pb-5 text-sky-100/80">Две: «Хроники Тёмки» и «Новогодняя суета». Остальные четыре находятся в разработке.</p></details>
+        <details class="glass rounded-2xl"><summary class="flex justify-between gap-4 p-5 font-bold">Как запустить игру?<span class="plus text-sky-300 text-xl transition">+</span></summary><p class="px-5 pb-5 text-sky-100/80">В разделе «Все части» нажмите «Играть сейчас» на карточке первой или второй части.</p></details>
+        <details class="glass rounded-2xl"><summary class="flex justify-between gap-4 p-5 font-bold">Когда открывается Магазин приколюх?<span class="plus text-sky-300 text-xl transition">+</span></summary><p class="px-5 pb-5 text-sky-100/80">В первой части, после 5-й миссии.</p></details>
+        <details class="glass rounded-2xl"><summary class="flex justify-between gap-4 p-5 font-bold">Можно ли добавить сайт на экран телефона?<span class="plus text-sky-300 text-xl transition">+</span></summary><p class="px-5 pb-5 text-sky-100/80">Да. Нажмите кнопку в подвале сайта — там есть инструкция для iPhone и Android.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 pt-20 pb-8 text-center text-sm text-slate-400">
-    <div class="glass rounded-3xl p-6">
-      <p class="font-display font-extrabold text-white">🐾 КОШАЧЬЯ СЕМЕЙКА</p>
-      <p class="mt-2">© <span id="year"></span> Официальный фан-сайт. Сделано с любовью к котикам.</p>
+  <!-- ПОДВАЛ -->
+  <footer class="max-w-6xl mx-auto px-4 pt-20 pb-8">
+    <div class="glass rounded-3xl p-6 text-center">
+      <button type="button" id="openInstall" class="btn-ice rounded-full px-6 py-3 font-extrabold text-sm sm:text-base">📲 Добавить на экран Домой (инструкция для iPhone и Android)</button>
+      <p class="mt-5 text-sm text-sky-200/70">© <span id="year">2026</span> Вселенная «Кошачья Семейка». Все права защищены.</p>
     </div>
   </footer>
 
-  <!-- ОКНО ЗАПУСКА -->
-  <dialog id="playModal" aria-labelledby="modalTitle" class="m-auto w-[min(92vw,26rem)] rounded-3xl border border-neon/40 bg-[#0b1433]/95 p-6 text-center text-slate-200 shadow-[0_0_60px_rgb(56_217_255/.35)] backdrop:bg-black/70 backdrop:backdrop-blur-sm">
-    <div class="text-5xl" aria-hidden="true">🐾</div>
-    <h3 id="modalTitle" class="mt-3 font-display font-extrabold text-2xl text-white"></h3>
-    <p id="modalText" class="mt-3 text-slate-300" aria-live="polite"></p>
-    <div class="mt-5 h-3 rounded-full bg-white/10 overflow-hidden">
-      <div id="progress" class="h-full w-0 bg-neon shadow-[0_0_14px_#38d9ff]"></div>
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <dialog id="installModal" aria-labelledby="installTitle" class="m-auto w-[min(92vw,28rem)] max-h-[85vh] rounded-3xl border border-sky-300/40 bg-[#0a1a3d] text-sky-50 p-0 shadow-[0_0_60px_rgba(56,189,248,.4)]">
+    <div class="p-6">
+      <div class="flex justify-between items-start gap-4">
+        <h3 id="installTitle" class="text-xl font-black">📲 Добавить на экран Домой</h3>
+        <button type="button" id="closeInstall" class="w-9 h-9 shrink-0 rounded-full bg-white/10 hover:bg-white/20" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-5" role="tablist">
+        <button type="button" id="tab-ios" role="tab" class="chip rounded-full py-2 font-bold" data-os="ios" aria-controls="os-ios">iPhone</button>
+        <button type="button" id="tab-android" role="tab" class="chip rounded-full py-2 font-bold" data-os="android" aria-controls="os-android">Android</button>
+      </div>
+      <ol id="os-ios" role="tabpanel" aria-labelledby="tab-ios" class="mt-5 list-decimal pl-5 space-y-3 text-sky-100/90">
+        <li>Откройте этот сайт в браузере <b>Safari</b>.</li>
+        <li>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх).</li>
+        <li>Выберите <b>«На экран „Домой“»</b>.</li>
+        <li>Нажмите <b>«Добавить»</b>.</li>
+      </ol>
+      <ol id="os-android" role="tabpanel" aria-labelledby="tab-android" class="mt-5 list-decimal pl-5 space-y-3 text-sky-100/90" style="display:none">
+        <li>Откройте этот сайт в браузере <b>Chrome</b>.</li>
+        <li>Нажмите меню <b>⋮</b> в правом верхнем углу.</li>
+        <li>Выберите <b>«Добавить на гл. экран»</b> или <b>«Установить приложение»</b>.</li>
+        <li>Подтвердите добавление.</li>
+      </ol>
     </div>
-    <form method="dialog" class="mt-6"><button class="btn-neon px-8 py-3">Закрыть</button></form>
   </dialog>
 
   <script>
-    /* =====================================================
-       ССЫЛКИ НА ИГРУ: впишите адрес сборки в поле url,
-       например url: "games/leto/index.html"
-       ===================================================== */
-    const PARTS = [
-      { n: 1, title: "Лето", icon: "☀️", url: "", sky: ["#38bdf8", "#fde68a"], ground: "#22a55a", text: "Жаркие каникулы во дворе: бабочки, рыбалка и первые семейные тайны." },
-      { n: 2, title: "Новогодняя суета", icon: "🎄", url: "", sky: ["#0f2a6b", "#3b82f6"], ground: "#e0f2fe", text: "Наряди ёлку, спрячь подарки и спаси праздник от хвостатых хулиганов." },
-      { n: 3, title: "Осенние тайны", icon: "🍁", url: "", sky: ["#7c2d12", "#fb923c"], ground: "#92400e", text: "В опавшей листве кто-то спрятал старую карту. Пора провести расследование!" },
-      { n: 4, title: "Весенний переполох", icon: "🌸", url: "", sky: ["#a78bfa", "#fbcfe8"], ground: "#4ade80", text: "Капель, цветы и новые знакомства: весна кружит голову всей семейке." },
-      { n: 5, title: "Морское путешествие", icon: "⚓", url: "", sky: ["#0369a1", "#67e8f9"], ground: "#1d4ed8", text: "Семья поднимает паруса и отправляется на поиски рыбного острова." },
-      { n: 6, title: "Дело семьи", icon: "🕶️", url: "", sky: ["#020617", "#4c1d95"], ground: "#111827", text: "Ночной город, загадочные враги и Отец-мафиози, у которого есть план." }
-    ];
-
-    const CHARS = [
-      { name: "Тёмка", role: "Главный непоседа", fur: "#3b4252", eye: "#a3e635", acc: "bandana", color: "#ef4444", quote: "Я только посмотрю! Ну ладно, и потрогаю.", text: "Любопытный и смелый кот, который первым лезет туда, куда нельзя. С него начинается большинство приключений.", skill: "Лазает где угодно", stats: [90, 70, 80] },
-      { name: "Ириска", role: "Душа семьи", fur: "#d99a5b", eye: "#22d3ee", acc: "flower", color: "#f472b6", quote: "Сначала обнимемся, потом всё решим.", text: "Ласковая и сообразительная кошечка цвета сладкой ириски. Умеет помирить кого угодно.", skill: "Обезоруживающий взгляд", stats: [70, 85, 99] },
-      { name: "Бармалей", role: "Дворовый хулиган", fur: "#e0712c", eye: "#facc15", acc: "patch", color: "#111827", quote: "Это не я. А если я, то нечаянно!", text: "Шумный рыжий задира с пиратской повязкой. Под грозной внешностью прячется верное сердце.", skill: "Мастер пакостей", stats: [85, 60, 55] },
-      { name: "Мишка", role: "Добродушный силач", fur: "#8b5a3c", eye: "#fbbf24", acc: "scarf", color: "#22c55e", quote: "Поем и помогу. Или помогу и поем.", text: "Большой пушистый увалень, похожий на медвежонка. Любит поспать и всегда заступится за своих.", skill: "Богатырские объятия", stats: [40, 75, 90] },
-      { name: "Бантик", role: "Модник и аккуратист", fur: "#e8edf5", eye: "#60a5fa", acc: "bow", color: "#8b5cf6", quote: "Приключения приключениями, а шёрстка должна блестеть.", text: "Элегантный светлый котик с неизменным бантом. Замечает мелочи, которые другие пропускают.", skill: "Зоркий глаз", stats: [65, 90, 85] },
-      { name: "Байкал", role: "Спокойный исследователь", fur: "#8fa3bf", eye: "#38bdf8", acc: "glasses", color: "#0ea5e9", quote: "Без паники. Сейчас всё посчитаем.", text: "Рассудительный дымчатый кот с глазами цвета глубокого озера. Находит выход из любой ситуации.", skill: "Разгадывает загадки", stats: [55, 98, 70] },
-      { name: "Тося", role: "Заботливая хозяюшка", fur: "#cbb59b", eye: "#4ade80", acc: "bow", color: "#fb7185", quote: "Лапы вытерли? Тогда к столу!", text: "Следит за порядком в доме и знает, кто что натворил. Добрая, но спуску не даёт.", skill: "Всё видит и всё знает", stats: [75, 88, 92] },
-      { name: "Отец-мафиози", role: "Глава семьи", fur: "#565b66", eye: "#f59e0b", acc: "hat", color: "#b91c1c", quote: "Семья — это всё. И сметана тоже семейная.", text: "Суровый кот в шляпе и костюме. Говорит мало, но каждое его слово в доме — закон.", skill: "Взгляд, от которого мурашки", stats: [50, 95, 75] }
-    ];
-
-    // Рисованный SVG-кот
-    function cat({ fur, eye, acc, color }) {
-      const extras = {
-        bandana: `<path d="M52 150q48 26 96 0l-48 42z" fill="${color}"/>`,
-        flower: `<g transform="translate(146 62)" fill="${color}"><circle cy="-12" r="10"/><circle cx="12" r="10"/><circle cy="12" r="10"/><circle cx="-12" r="10"/><circle r="8" fill="#fde047"/></g>`,
-        patch: `<path d="M38 70L160 112" stroke="${color}" stroke-width="5"/><ellipse cx="128" cy="101" rx="19" ry="17" fill="${color}"/>`,
-        scarf: `<path d="M48 150q52 30 104 0v18q-52 30-104 0z" fill="${color}"/><rect x="128" y="165" width="20" height="32" rx="6" fill="${color}"/>`,
-        bow: `<g transform="translate(100 166)" fill="${color}"><path d="M0 0l-32-18v36zM0 0l32-18v36z"/><circle r="9"/></g>`,
-        glasses: `<g fill="none" stroke="${color}" stroke-width="5"><circle cx="72" cy="101" r="23"/><circle cx="128" cy="101" r="23"/><path d="M95 101h10"/></g>`,
-        hat: `<path d="M58 58q2-48 42-42 40-6 42 42z" fill="#111827"/><rect x="59" y="45" width="82" height="12" fill="${color}"/><ellipse cx="100" cy="60" rx="68" ry="9" fill="#111827"/><path d="M55 162l45 34 45-34 14 38H41z" fill="#111827"/><path d="M87 180l13 10 13-10-4 20H91z" fill="#fff"/><path d="M97 190h6l4 10H93z" fill="${color}"/>`
-      };
-      return `<svg viewBox="0 0 200 200" class="w-full h-full" aria-hidden="true">
-        <path d="M36 95L32 22q3-8 12-3l48 36zM164 95l4-73q-3-8-12-3l-48 36z" fill="${fur}"/>
-        <path d="M45 72l-3-38 32 24zM155 72l3-38-32 24z" fill="#f9a8b8"/>
-        <ellipse cx="100" cy="112" rx="72" ry="62" fill="${fur}"/>
-        <ellipse cx="100" cy="137" rx="35" ry="24" fill="#fff" opacity=".75"/>
-        <g fill="${eye}"><ellipse cx="72" cy="101" rx="15" ry="17"/><ellipse cx="128" cy="101" rx="15" ry="17"/></g>
-        <g fill="#0b1020"><ellipse cx="72" cy="102" rx="6" ry="13"/><ellipse cx="128" cy="102" rx="6" ry="13"/></g>
-        <g fill="#fff"><circle cx="76" cy="95" r="4"/><circle cx="132" cy="95" r="4"/></g>
-        <path d="M92 124h16l-8 9z" fill="#f472b6"/>
-        <path d="M100 133q-3 13-15 7M100 133q3 13 15 7" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-        <path d="M58 128L14 119M59 139L16 146M142 128l44-9M141 139l43 7" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-        ${extras[acc] || ""}
-      </svg>`;
+    /* ---------- Рисунки героев ---------- */
+    function svg(body) {
+      return `<svg viewBox="0 0 200 200" class="w-full h-full" aria-hidden="true">${body}</svg>`;
     }
 
-    // Обложка части игры
-    function cover(p) {
-      const dots = Array.from({ length: 14 }, (_, i) =>
-        `<circle cx="${(i * 73) % 320}" cy="${(i * 41) % 110 + 8}" r="${i % 3 + 1.5}" fill="#fff" opacity=".65"/>`).join("");
-      return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" class="w-full h-full" aria-hidden="true">
-        <defs><linearGradient id="sky${p.n}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>
-        <rect width="320" height="180" fill="url(#sky${p.n})"/>${dots}
-        <circle cx="258" cy="46" r="26" fill="#fef9c3" opacity=".9"/>
-        <path d="M0 140q80-40 160-5t160-10v55H0z" fill="${p.ground}" opacity=".85"/>
-        <path d="M0 162q100-25 190 0t130-5v23H0z" fill="${p.ground}"/>
-        <text x="160" y="125" font-size="78" text-anchor="middle">${p.icon}</text>
-      </svg>`;
+    function cat(o) {
+      const ears = o.fold
+        ? `<path d="M38 82Q30 45 80 58Q60 66 38 82zM162 82Q170 45 120 58Q140 66 162 82z" fill="${o.fur}" stroke="#94a3b8" stroke-width="3"/>`
+        : `<path d="M36 95L32 24q3-8 12-3l48 36zM164 95l4-71q-3-8-12-3l-48 36z" fill="${o.fur}"/><path d="M45 72l-3-36 30 24zM155 72l3-36-30 24z" fill="#f9a8b8"/>`;
+      return svg(`${ears}
+        ${o.fluffy ? `<path d="M30 105L10 120l20 5-16 22 26-1-6 24 30-14zM170 105l20 15-20 5 16 22-26-1 6 24-30-14z" fill="${o.fur}"/>` : ""}
+        <ellipse cx="100" cy="114" rx="${o.chubby ? 80 : 72}" ry="${o.chubby ? 66 : 60}" fill="${o.fur}" stroke="#64748b" stroke-width="2"/>
+        ${o.patch ? `<path d="M100 56q-55 0-68 55 40 5 52-22zM132 61q35 15 40 50-30 2-40-22z" fill="${o.patch}"/>` : ""}
+        ${o.stripes ? `<path d="M80 58l6 24M100 54v28M120 58l-6 24M32 105l24 5M168 105l-24 5" stroke="#3f2313" stroke-width="7" stroke-linecap="round"/>` : ""}
+        <ellipse cx="100" cy="142" rx="32" ry="21" fill="#e2e8f0" opacity="${o.muzzle ?? .5}"/>
+        <g fill="${o.eye}"><ellipse cx="72" cy="108" rx="15" ry="16"/><ellipse cx="128" cy="108" rx="15" ry="16"/></g>
+        <g fill="#020617"><ellipse cx="72" cy="109" rx="6" ry="12"/><ellipse cx="128" cy="109" rx="6" ry="12"/></g>
+        <g fill="#fff"><circle cx="76" cy="102" r="4"/><circle cx="132" cy="102" r="4"/></g>
+        <path d="M92 130h16l-8 9z" fill="#f472b6"/>
+        <path d="M100 138q-3 12-15 7M100 138q3 12 15 7" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+        <path d="M58 135l-44-8M60 146l-42 8M142 135l44-8M140 146l42 8" stroke="#cbd5e1" stroke-width="2"/>
+        ${o.scar ? `<path d="M142 80l-9 48M132 92l15 4M128 112l15 4" stroke="#fda4af" stroke-width="4" stroke-linecap="round"/>` : ""}
+        ${o.bow ? `<path d="M140 65l-22-13v26zM140 65l22-13v26z" fill="#f472b6"/><circle cx="140" cy="65" r="7" fill="#f9a8d4"/>` : ""}`);
     }
 
-    // Звёздное небо
-    document.getElementById("stars").innerHTML = Array.from({ length: 70 }, () => {
-      const s = Math.random() * 2 + 1;
-      return `<span class="star" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-delay:${Math.random() * 3}s"></span>`;
-    }).join("");
+    function dog(o) {
+      const pointed = `<path d="M45 90L38 18l48 40zM155 90l7-72-48 40z" fill="${o.ear}"/>`;
+      const floppy = `<path d="M55 65Q5 65 22 160q25 20 40-35zM145 65q50 0 33 95-25 20-40-35z" fill="${o.ear}"/>`;
+      return svg(`${o.pointed ? pointed : floppy}
+        <ellipse cx="100" cy="108" rx="${o.big ? 72 : o.long ? 48 : 60}" ry="${o.big ? 66 : 62}" fill="${o.fur}"/>
+        ${o.mask ? `<path d="M100 48q-55 6-55 60 30-5 55-25 25 20 55 25 0-54-55-60z" fill="${o.mask}"/>` : ""}
+        <ellipse cx="100" cy="${o.long ? 150 : 140}" rx="${o.long ? 28 : 36}" ry="${o.long ? 42 : 32}" fill="${o.snout}"/>
+        <g fill="#0f172a"><circle cx="76" cy="100" r="8"/><circle cx="124" cy="100" r="8"/><ellipse cx="100" cy="${o.long ? 142 : 130}" rx="13" ry="9"/></g>
+        <g fill="#fff"><circle cx="79" cy="97" r="2.5"/><circle cx="127" cy="97" r="2.5"/></g>
+        <path d="M84 ${o.long ? 168 : 154}q16 12 32 0" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>`);
+    }
 
-    document.getElementById("heroArt").innerHTML = cat(CHARS[0]);
-    document.getElementById("year").textContent = new Date().getFullYear();
+    function human(o) {
+      return svg(`
+        ${o.long ? `<path d="M45 175Q30 30 100 30t55 145z" fill="${o.hair}"/>` : ""}
+        <path d="M35 200q5-55 65-55t65 55z" fill="${o.shirt}"/>
+        <circle cx="100" cy="92" r="47" fill="#f8d2b0"/>
+        <path d="M52 92Q45 38 100 38t48 54q-20-5-30-30-25 28-66 30z" fill="${o.hair}"/>
+        ${o.bun ? `<circle cx="100" cy="34" r="19" fill="${o.hair}"/>` : ""}
+        <g fill="#1e293b"><circle cx="82" cy="100" r="5"/><circle cx="118" cy="100" r="5"/></g>
+        ${o.glasses ? `<g fill="none" stroke="#475569" stroke-width="3"><circle cx="82" cy="100" r="13"/><circle cx="118" cy="100" r="13"/><path d="M95 100h10"/></g>` : ""}
+        <path d="M84 118q16 13 32 0" fill="none" stroke="#9f4a3c" stroke-width="4" stroke-linecap="round"/>`);
+    }
 
-    // Карточки частей
-    document.getElementById("partsGrid").innerHTML = PARTS.map(p => `
-      <article class="glass glow-card reveal group rounded-3xl overflow-hidden flex flex-col">
-        <div class="relative aspect-video overflow-hidden">
-          <div class="h-full transition duration-500 group-hover:scale-110">${cover(p)}</div>
-          <span class="absolute top-3 left-3 rounded-full bg-night/80 border border-neon/40 px-3 py-1 text-xs font-extrabold text-neon">Часть ${p.n}</span>
-        </div>
-        <div class="p-5 flex flex-col grow">
-          <h3 class="font-display font-extrabold text-xl text-white">Часть ${p.n}: ${p.title}</h3>
-          <p class="mt-2 mb-5 text-slate-300 grow">${p.text}</p>
-          <button class="btn-neon w-full py-3" data-play="${p.n}" aria-label="Запустить игру: ${p.title}">▶ Запустить игру</button>
-        </div>
+    /* ---------- Герои ---------- */
+    const heroes = [
+      // Коты
+      { type: "cat", name: "Кот Тёмка", tag: "Главный герой · 1,2 года", text: "Чёрный пушистый любимец бабушки, умный лидер и защитник семьи. Любит тайком раскапывать горшки с цветами в хате.", art: cat({ fur: "#111827", eye: "#facc15", fluffy: true, muzzle: .2 }) },
+      { type: "cat", name: "Мама Ириска", tag: "Кошка · шотландская вислоухая", text: "Тёмно-серая, хитрая как лиса и настоящий мастер по добыче вкусняшек со стола.", art: cat({ fur: "#4b5563", eye: "#fb923c", fold: true }) },
+      { type: "cat", name: "Брат Бармалей", tag: "Кот · 7 месяцев", text: "Коричневый полосатый шотландец, вечно голодный обжора и хулиган. Внуки решили его не продавать: он вырос здоровым и привык к дому.", art: cat({ fur: "#92603a", eye: "#a3e635", stripes: true }) },
+      { type: "cat", name: "Котёнок Мишка", tag: "Мальчик · 2 месяца", text: "Серый пухлый котёнок, родился 2 ноября. Живёт и спит вместе со взрослыми котами на кухне.", art: cat({ fur: "#94a3b8", eye: "#38bdf8", chubby: true }) },
+      { type: "cat", name: "Котёнок Бантик", tag: "Девочка · 2 месяца", text: "Чёрненькая милая кошечка, родилась 2 ноября. Живёт и спит вместе со взрослыми котами на кухне.", art: cat({ fur: "#1f2937", eye: "#67e8f9", bow: true, muzzle: .2 }) },
+      { type: "cat", name: "Отец (Босс)", tag: "Кот · 3,4 года", text: "Отец Тёмки и Бармалея. Суровый, мускулистый (здоровый, не толстый), густо-пушистый чёрный кот со шрамом возле глаза. Глава районной кошачьей мафии.", art: cat({ fur: "#0b0f19", eye: "#f59e0b", fluffy: true, scar: true, muzzle: .15 }) },
+      { type: "cat", name: "Шрам", tag: "Соседская банда · лидер", text: "Рыже-белый уличный кот с соседнего участка, главарь банды.", art: cat({ fur: "#f1f5f9", patch: "#ea580c", eye: "#84cc16" }) },
+      { type: "cat", name: "Клык", tag: "Соседская банда · воришка", text: "Тощий уличный воришка с соседнего участка.", art: cat({ fur: "#78716c", eye: "#fde047" }) },
+      { type: "cat", name: "Бочка", tag: "Соседская банда · вышибала", text: "Толстяк-вышибала из уличной банды соседнего участка.", art: cat({ fur: "#a8793f", eye: "#4ade80", chubby: true }) },
+      // Собаки
+      { type: "dog", name: "Пёс Байкал", tag: "Собака · 7 лет", text: "Суровый пожилой метис немецкой овчарки и дворняги. Живёт во дворе в зелёном сетчатом вольере с будкой. Верный защитник своих и гроза чужаков.", art: dog({ fur: "#b7793e", ear: "#2b211c", mask: "#2b211c", snout: "#4a372b", pointed: true }) },
+      { type: "dog", name: "Такса Тося", tag: "Собака, девочка · 3 года", text: "Вытянутая такса с примесью дворняжки. Приезжает из Минска вместе с Полиной и сидит в прихожей на оранжевом поводке-проводке у белой батареи. Добрая, когда Полины нет рядом, но громко лает и кусается, если Полина поблизости.", art: dog({ fur: "#a4541f", ear: "#6b3010", snout: "#c97a3d", long: true }) },
+      { type: "dog", name: "Алабай «Буран»", tag: "Собака · соседский участок", text: "Огромный белый среднеазиатский волкодав, живёт на соседнем участке.", art: dog({ fur: "#f1f5f9", ear: "#cbd5e1", snout: "#fff", big: true }) },
+      // Люди
+      { type: "human", name: "Бабушка", tag: "Человек · рост 156 см", text: "Невысокая добрая бабушка, хозяйка белого дома. Тёмка — её любимец.", art: human({ hair: "#cbd5e1", shirt: "#7c3aed", bun: true, glasses: true }) },
+      { type: "human", name: "Алина", tag: "Человек · 14 лет", text: "Отличница, читает детективы и не расстаётся со своим iPhone 13.", art: human({ hair: "#5b3a29", shirt: "#0284c7", long: true }) },
+      { type: "human", name: "Полина", tag: "Человек · 12 лет", text: "Хозяйка таксы Тоси, приезжает вместе с ней из Минска.", art: human({ hair: "#d6a14d", shirt: "#db2777", long: true }) },
+      { type: "human", name: "Денис", tag: "Человек · 13 лет", text: "Изучает психологию.", art: human({ hair: "#3f2a1d", shirt: "#0f766e" }) },
+      { type: "human", name: "Вероника", tag: "Человек · семья", text: "Родственница, приезжает на новогодние праздники.", art: human({ hair: "#8b3a2b", shirt: "#e11d48", long: true }) },
+      { type: "human", name: "Валера", tag: "Человек · семья", text: "Родственник, приезжает на новогодние праздники.", art: human({ hair: "#44403c", shirt: "#1d4ed8" }) },
+      { type: "human", name: "Ира", tag: "Человек · семья", text: "Родственница, приезжает на новогодние праздники.", art: human({ hair: "#a16207", shirt: "#059669", long: true }) },
+      { type: "human", name: "Виолетта", tag: "Человек · семья", text: "Родственница, приезжает на новогодние праздники.", art: human({ hair: "#27272a", shirt: "#9333ea", long: true }) },
+      { type: "human", name: "Саша", tag: "Человек · рост 186 см", text: "Высокий родственник, проходит военную службу.", art: human({ hair: "#292524", shirt: "#4d7c0f" }) }
+    ];
+    const badges = { cat: "🐱 Кот", dog: "🐶 Собака", human: "👤 Человек" };
+
+    document.getElementById("heroArt").innerHTML = heroes[0].art;
+    const grid = document.getElementById("heroes");
+    grid.innerHTML = heroes.map(h => `
+      <article class="glass lift rounded-3xl p-5 text-center" data-type="${h.type}">
+        <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden bg-sky-300/20 border border-sky-200/30 p-2">${h.art}</div>
+        <span class="inline-block mt-3 rounded-full bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-200">${badges[h.type]}</span>
+        <h3 class="mt-2 text-xl font-extrabold">${h.name}</h3>
+        <p class="text-sm font-bold text-sky-400">${h.tag}</p>
+        <p class="mt-2 text-sm text-sky-100/80">${h.text}</p>
       </article>`).join("");
 
-    // Вкладки персонажей
-    const tabs = document.getElementById("tabs");
-    const panel = document.getElementById("charPanel");
-    tabs.innerHTML = CHARS.map((c, i) =>
-      `<button role="tab" id="tab${i}" aria-controls="charPanel" class="tab rounded-full px-4 py-2 font-bold text-sm sm:text-base" data-i="${i}">${c.name}</button>`).join("");
-
-    function selectChar(i) {
-      const c = CHARS[i];
-      [...tabs.children].forEach((t, k) => {
-        t.setAttribute("aria-selected", k === i);
-        t.tabIndex = k === i ? 0 : -1;
-      });
-      panel.setAttribute("aria-labelledby", "tab" + i);
-      const bars = ["Энергия", "Смекалка", "Обаяние"].map((label, k) => `
-        <div>
-          <div class="flex justify-between text-sm font-bold"><span>${label}</span><span class="text-neon">${c.stats[k]}</span></div>
-          <div class="mt-1 h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-neon shadow-[0_0_12px_#38d9ff]" style="width:${c.stats[k]}%"></div></div>
-        </div>`).join("");
-      panel.innerHTML = `
-        <div class="fade-in grid md:grid-cols-[.8fr_1.2fr] gap-8 items-center">
-          <div class="rounded-3xl border border-neon/30 bg-[radial-gradient(circle,rgb(56_217_255/.25),transparent_70%)] p-6 aspect-square w-full max-w-xs mx-auto transition duration-300 hover:scale-105 hover:rotate-2">${cat(c)}</div>
-          <div>
-            <p class="text-sm font-extrabold uppercase tracking-widest text-neon">${c.role}</p>
-            <h3 class="mt-1 font-display font-black text-3xl sm:text-4xl text-white">${c.name}</h3>
-            <p class="mt-3 italic text-slate-300 border-l-4 border-neon pl-4">«${c.quote}»</p>
-            <p class="mt-4 text-slate-300">${c.text}</p>
-            <p class="mt-4 inline-block rounded-2xl bg-white/5 border border-white/10 px-4 py-2">⭐ <b>Умение:</b> ${c.skill}</p>
-            <div class="mt-5 space-y-3">${bars}</div>
-          </div>
-        </div>`;
-    }
-    tabs.addEventListener("click", e => {
-      const t = e.target.closest("[data-i]");
-      if (t) selectChar(Number(t.dataset.i));
-    });
-    tabs.addEventListener("keydown", e => {
-      const current = Number(e.target.dataset.i);
-      const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: CHARS.length - 1 }[e.key];
-      if (next === undefined) return;
-      e.preventDefault();
-      const i = (next + CHARS.length) % CHARS.length;
-      selectChar(i);
-      tabs.children[i].focus();
-    });
-    selectChar(0);
-
-    // Запуск игры
-    const modal = document.getElementById("playModal");
-    const progress = document.getElementById("progress");
-    let timer;
-    document.addEventListener("click", e => {
-      const btn = e.target.closest("[data-play]");
+    /* ---------- Фильтр ---------- */
+    const filters = document.getElementById("filters");
+    filters.addEventListener("click", e => {
+      const btn = e.target.closest("[data-filter]");
       if (!btn) return;
-      const part = PARTS[btn.dataset.play - 1];
-      if (part.url) { window.location.href = part.url; return; }
-      const text = document.getElementById("modalText");
-      document.getElementById("modalTitle").textContent = `Часть ${part.n}: ${part.title}`;
-      text.textContent = "Коты просыпаются…";
-      let value = 0;
-      progress.style.width = "0%";
-      clearInterval(timer);
-      modal.showModal();
-      timer = setInterval(() => {
-        value += 5;
-        progress.style.width = value + "%";
-        if (value >= 100) {
-          clearInterval(timer);
-          text.textContent = "Эта часть пока не подключена к сайту. Загляни чуть позже!";
-        }
-      }, 70);
+      const f = btn.dataset.filter;
+      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      grid.querySelectorAll("article").forEach(card => {
+        const show = f === "all" || card.dataset.type === f;
+        card.style.display = show ? "" : "none";
+        card.classList.remove("pop");
+        if (show) { void card.offsetWidth; card.classList.add("pop"); }
+      });
     });
-    modal.addEventListener("close", () => clearInterval(timer));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 
-    // Мобильное меню
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    function setMenu(open) {
-      mobileMenu.classList.toggle("hidden", !open);
-      mobileMenu.classList.toggle("flex", open);
-      menuBtn.setAttribute("aria-expanded", open);
-      menuBtn.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-      menuBtn.textContent = open ? "✕" : "☰";
+    /* ---------- Модальное окно ---------- */
+    const modal = document.getElementById("installModal");
+    function selectOS(os) {
+      ["ios", "android"].forEach(k => {
+        document.getElementById("os-" + k).style.display = k === os ? "" : "none";
+        document.getElementById("tab-" + k).setAttribute("aria-selected", k === os);
+      });
     }
-    menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
-    mobileMenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+    document.getElementById("openInstall").addEventListener("click", () => {
+      selectOS(/android/i.test(navigator.userAgent) ? "android" : "ios");
+      if (typeof modal.showModal === "function") modal.showModal();
+      else modal.setAttribute("open", "");
+    });
+    function closeModal() {
+      if (typeof modal.close === "function") modal.close();
+      else modal.removeAttribute("open");
+    }
+    document.getElementById("closeInstall").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+      const tab = e.target.closest("[data-os]");
+      if (tab) selectOS(tab.dataset.os);
+    });
 
-    // Подсветка активного раздела в меню
+    /* ---------- Гирлянда ---------- */
+    const garland = document.getElementById("garland");
+    const colors = ["#f87171", "#facc15", "#4ade80", "#38bdf8", "#e879f9"];
+    function drawGarland() {
+      const count = Math.floor(window.innerWidth / 34);
+      garland.innerHTML = Array.from({ length: count }, (_, i) =>
+        `<span class="bulb relative" style="color:${colors[i % 5]};margin-top:${i % 2 ? 7 : 3}px;animation-delay:${(i % 5) * .35}s"></span>`).join("");
+    }
+
+    /* ---------- Снег ---------- */
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let flakes = [], W = 0, H = 0;
+    function newFlake() {
+      return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.6 + .8, v: Math.random() * .8 + .3, p: Math.random() * 6.28 };
+    }
+    function resizeSnow() {
+      const ratio = window.devicePixelRatio || 1;
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * ratio; canvas.height = H * ratio;
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      flakes = Array.from({ length: Math.min(170, Math.floor(W / 8) + 40) }, newFlake);
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(224,242,254,.8)";
+      flakes.forEach(f => {
+        if (!calm) {
+          f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .4;
+          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (!calm) requestAnimationFrame(drawSnow);
+    }
+
+    let lastWidth = window.innerWidth;
+    window.addEventListener("resize", () => {
+      // на телефонах высота меняется при прокрутке — пересоздаём гирлянду только при смене ширины
+      if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; drawGarland(); }
+      resizeSnow();
+      if (calm) drawSnow();
+    });
+    drawGarland();
+    resizeSnow();
+    drawSnow();
+
+    /* ---------- Активный пункт меню ---------- */
     const sections = [...document.querySelectorAll("main section[id]")];
+    const links = [...document.querySelectorAll("header nav a")];
     function highlight() {
-      let current = sections[0].id;
-      sections.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) current = "news";
-      document.querySelectorAll("header .nav-link").forEach(a =>
-        a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+      let current = "home";
+      sections.forEach(s => { if (s.getBoundingClientRect().top < window.innerHeight * .4) current = s.id; });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = "faq";
+      links.forEach(a => a.classList.toggle("active", a.hash === "#" + current));
     }
     window.addEventListener("scroll", highlight, { passive: true });
     highlight();
 
-    // Плавное появление блоков
-    const observer = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add("show"); observer.unobserve(en.target); }
-    }), { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    /* ---------- Год и иконка для экрана «Домой» ---------- */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const icon = document.createElement("canvas");
+    icon.width = icon.height = 180;
+    const ic = icon.getContext("2d");
+    ic.fillStyle = "#0284c7";
+    ic.fillRect(0, 0, 180, 180);
+    ic.font = "110px sans-serif";
+    ic.textAlign = "center";
+    ic.textBaseline = "middle";
+    ic.fillText("🐾", 90, 98);
+    document.getElementById("touchIcon").href = icon.toDataURL("image/png");
   </script>
 </body>
 </html>
